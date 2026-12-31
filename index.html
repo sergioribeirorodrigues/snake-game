@@ -8,7 +8,7 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;background:#064e3b}
 body{margin:0;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:auto;box-sizing:border-box;background:linear-gradient(160deg,#064e3b,#16a34a 55%,#a3e635);color:#fff;font:600 17px ui-rounded,"Trebuchet MS",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
-h1{margin:0;font-size:clamp(1.1rem,2.6vh,1.5rem);line-height:1;font-weight:900;font-style:italic;letter-spacing:.3px;white-space:nowrap;text-shadow:0 2px 0 #021c07,0 0 10px #4dff2e44}
+h1,#hud h1{margin:0;margin-block:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif;font-size:clamp(1rem,2.3vh,1.38rem);line-height:1.1;font-weight:900;font-style:italic;letter-spacing:.3px;white-space:nowrap;text-shadow:0 2px 0 #021c07,0 0 10px #4dff2e44}
 h1 .t-lime{color:#84ff2e}
 h1 .t-cream{color:#f4ffe4}
 p{margin:0;text-align:center}
@@ -20,11 +20,11 @@ button:focus-visible{outline:3px solid #fff}
 .pad button{height:52px;background:#14532d;color:#fff;box-shadow:0 5px 0 #052e16}
 body>#c{flex:none;height:auto;max-width:none}
 body>#start{display:none}
-/* HUD superior da partida (estilo painel neon com coroa) */
-#hud{position:relative;width:min(100%,720px);margin-top:44px;box-sizing:border-box;padding:18px 18px 11px;border-radius:22px;background:linear-gradient(180deg,#072e12f2 0%,#031a0af2 60%,#021307f5 100%);border:2.5px solid #5dff2e;box-shadow:0 0 0 1px #03220a,0 0 20px #39ff1455,0 10px 26px #000a,inset 0 0 26px #1b7a2638}
-.hud-title-wrap{position:absolute;top:-20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
-.hud-crown{position:absolute;top:-23px;width:44px;height:28px;filter:drop-shadow(0 0 7px #5dff2e99)}
-.hud-title{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:5px 20px;border-radius:99px;background:linear-gradient(180deg,#072e11,#031909);border:2.5px solid #5dff2e;box-shadow:0 0 14px #39ff1455,inset 0 1px 0 #b6ff8a44}
+/* HUD superior da partida (estilo painel neon com coroa, em fluxo normal sem sobreposição) */
+#hud{position:relative;flex:none;display:flex;flex-direction:column;gap:8px;width:min(100%,720px);margin-top:44px;box-sizing:border-box;padding:0 18px 12px;border-radius:22px;background:linear-gradient(180deg,#072e12f2 0%,#031a0af2 60%,#021307f5 100%);border:2.5px solid #5dff2e;box-shadow:0 0 0 1px #03220a,0 0 20px #39ff1455,0 10px 26px #000a,inset 0 0 26px #1b7a2638}
+.hud-title-wrap{position:relative;flex:none;align-self:center;margin-top:-39px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
+.hud-crown{position:relative;display:block;width:44px;height:26px;margin-bottom:-5px;z-index:3;filter:drop-shadow(0 0 7px #5dff2e99)}
+.hud-title{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:5px 20px;line-height:1;box-sizing:border-box;border-radius:99px;background:linear-gradient(180deg,#072e11,#031909);border:2.5px solid #5dff2e;box-shadow:0 0 14px #39ff1455,inset 0 1px 0 #b6ff8a44}
 .hud-rays{position:absolute;top:50%;width:22px;height:18px;transform:translateY(-55%);filter:drop-shadow(0 0 5px #5dff2e)}
 .hud-rays.l{left:-25px}
 .hud-rays.r{right:-25px;transform:translateY(-55%) scaleX(-1)}
@@ -64,7 +64,7 @@ body>#start{display:none}
 #pause .box h2{font-size:clamp(2rem,10vw,3.1rem)}
 #pause #prestart{background:linear-gradient(180deg,#ffe97a,#f5b800);color:#2b1900;box-shadow:0 5px 0 #9a6b00,0 0 16px #ffd21f66}
 #pause #phome{background:#052e16;color:#b6ff5c;border:2px solid #39ff6a;box-shadow:0 5px 0 #02180a}
-#goal{margin:0;padding:4px 14px;border-radius:99px;background:#02180ad9;border:1.5px solid #ffd21f77;color:#ffe680;font:800 clamp(.78rem,1.65vh,.9rem)/1.2 system-ui,sans-serif;max-width:min(100%,720px);box-sizing:border-box}
+#goal{flex:none;margin:0;padding:4px 14px;border-radius:99px;background:#02180ad9;border:1.5px solid #ffd21f77;color:#ffe680;font:800 clamp(.78rem,1.65vh,.9rem)/1.2 system-ui,sans-serif;max-width:min(100%,720px);box-sizing:border-box}
 #goal:empty,#goal[hidden]{display:none}
 #fxbar{display:flex;gap:6px;justify-content:center;align-items:center;min-height:22px;flex:none}
 #fxbar span{padding:2px 10px;border-radius:99px;background:#02180ae6;border:2px solid;font-size:.82rem;white-space:nowrap}
@@ -165,14 +165,14 @@ body>#start{display:none}
 #intro .menu{grid-template-columns:repeat(2,minmax(0,1fr));width:min(calc(100% - 32px),380px);gap:8px}
 #intro .menu #play{width:100%}
 #intro .menu #rank{grid-column:1/-1;height:44px}
-#hud{margin-top:34px;padding:14px 10px 8px;border-radius:16px}
-.hud-title-wrap{top:-16px}
-.hud-crown{top:-18px;width:34px;height:22px}
+#hud{margin-top:36px;padding:0 10px 8px;gap:6px;border-radius:16px}
+.hud-title-wrap{margin-top:-32px}
+.hud-crown{width:34px;height:22px;margin-bottom:-4px}
 .hud-title{padding:3px 14px}
 .hud-rays{width:16px;height:14px}
 .hud-rays.l{left:-18px}
 .hud-rays.r{right:-18px}
-h1{font-size:clamp(.95rem,4.2vw,1.2rem)}
+#hud h1{font-size:clamp(.95rem,4.2vw,1.2rem)}
 .hud-leaf{display:none}
 .hud-body{grid-template-columns:1fr auto;gap:8px}
 #chip{grid-column:1;grid-row:1;flex-direction:row;justify-content:flex-start;gap:10px;min-width:0;padding:0;border-right:0}
@@ -199,11 +199,11 @@ h1{font-size:clamp(.95rem,4.2vw,1.2rem)}
 body{display:grid;grid-template-columns:auto auto;grid-auto-rows:min-content;align-content:center;justify-content:center;justify-items:center;column-gap:16px}
 body>#c{grid-column:1;grid-row:1/span 4}
 body>#hud,body>#goal,body>#fxbar,body>.pad{grid-column:2;max-width:270px;text-align:center}
-#hud{margin-top:28px;padding:12px 8px 6px}
-.hud-title-wrap{top:-14px}
-.hud-crown{top:-16px;width:28px;height:18px}
+#hud{margin-top:30px;padding:0 8px 6px;gap:5px}
+.hud-title-wrap{margin-top:-27px}
+.hud-crown{width:28px;height:18px;margin-bottom:-3px}
 .hud-title{padding:2px 12px}
-h1{font-size:.95rem}
+#hud h1{font-size:.95rem}
 .hud-body{grid-template-columns:1fr auto;gap:6px}
 #chip{grid-column:1;grid-row:1;flex-direction:row;gap:6px;padding:0;border-right:0;min-width:0}
 #chip img{width:54px!important;height:54px}
