@@ -15,8 +15,8 @@ Jogo estilo **Snake** em arquivo HTML único (`index.html`), com visual neon, an
 
 ## Controles
 
-- **Computador:** setas (`↑` `↓` `←` `→`) ou `W` `A` `S` `D`. Segure a tecla da direção atual para ativar o **Turbo**.
-- **Celular / Touch:** deslize o dedo sobre o campo ou use os botões direcionais na tela.
+- **Computador:** setas (`↑` `↓` `←` `→`) ou `W` `A` `S` `D`. Segure a tecla da direção atual para ativar o **Turbo**. Pressione `P` ou `Esc` para pausar.
+- **Celular / Touch:** deslize o dedo sobre o campo, use os botões direcionais na tela ou toque no botão **⏸ Pausar**.
 
 ## Como jogar
 
