@@ -32,9 +32,11 @@ body>#start{display:none}
 .hud-leaf.tl{top:-6px;left:-4px;width:28px;height:28px}
 .hud-leaf.br{bottom:6px;right:8px;width:26px;height:26px}
 .hud-body{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
-#chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 14px 2px 4px;min-width:96px;border-right:1.5px solid #39ff1444}
-#chip img{width:86px!important;height:86px;object-fit:contain;display:block;border-radius:14px;-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent 100%);mask-image:radial-gradient(closest-side,#000 76%,transparent 100%);filter:drop-shadow(0 0 10px #4dff3a66)}
-#chip .chip-nick{max-width:104px;padding:1px 8px;border-radius:99px;background:#021608e6;border:1px solid #5dff2e66;color:#d8ffaa;font:800 .7rem/1.25 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 14px 0 2px;min-width:112px;border-right:1.5px solid #39ff1444}
+#chip img{width:108px!important;height:108px;object-fit:contain;display:block;border-radius:16px;-webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);filter:drop-shadow(0 0 12px #4dff3a77)}
+#chip .chip-meta{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+#chip .chip-rank{display:none;color:#b6ff6e;font:900 .92rem/1.15 ui-rounded,system-ui,sans-serif;text-shadow:0 2px 3px #000a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#chip .chip-nick{max-width:112px;padding:1px 8px;border-radius:99px;background:#021608e6;border:1px solid #5dff2e66;color:#d8ffaa;font:800 .72rem/1.25 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hud-mid{display:flex;flex-direction:column;gap:7px;min-width:0}
 #bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 #score{display:contents}
@@ -173,8 +175,10 @@ body>#start{display:none}
 h1{font-size:clamp(.95rem,4.2vw,1.2rem)}
 .hud-leaf{display:none}
 .hud-body{grid-template-columns:1fr auto;gap:8px}
-#chip{grid-column:1;grid-row:1;flex-direction:row;justify-content:flex-start;min-width:0;padding:0;border-right:0}
-#chip img{width:44px!important;height:44px}
+#chip{grid-column:1;grid-row:1;flex-direction:row;justify-content:flex-start;gap:10px;min-width:0;padding:0;border-right:0}
+#chip img{width:76px!important;height:76px}
+#chip .chip-meta{align-items:flex-start}
+#chip .chip-rank{display:block}
 .hud-right{grid-column:2;grid-row:1;justify-content:center;padding-top:0}
 #pauseBtn{height:36px;padding:0 12px;font-size:.84rem;border-radius:12px}
 .hud-mid{grid-column:1/-1;grid-row:2;gap:6px}
@@ -201,8 +205,10 @@ body>#hud,body>#goal,body>#fxbar,body>.pad{grid-column:2;max-width:270px;text-al
 .hud-title{padding:2px 12px}
 h1{font-size:.95rem}
 .hud-body{grid-template-columns:1fr auto;gap:6px}
-#chip{grid-column:1;grid-row:1;flex-direction:row;padding:0;border-right:0;min-width:0}
-#chip img{width:36px!important;height:36px}
+#chip{grid-column:1;grid-row:1;flex-direction:row;gap:6px;padding:0;border-right:0;min-width:0}
+#chip img{width:54px!important;height:54px}
+#chip .chip-meta{align-items:flex-start}
+#chip .chip-rank{display:block;font-size:.78rem}
 .hud-right{grid-column:2;grid-row:1;justify-content:center;padding-top:0}
 .hud-mid{grid-column:1/-1;grid-row:2;gap:4px}
 #pauseBtn{height:32px;padding:0 10px;font-size:.78rem}
@@ -696,7 +702,7 @@ if(m.s>=(m.waves+1)*20){m.waves++;pending.push(...cells(3,[...rocks,...pending])
 pending=pending.filter(p=>{if(now<p[2])return true;if(!has(worm,p[0],p[1])&&!has([food,gold,coin?.p],p[0],p[1])&&rocks.length<45)rocks.push([p[0],p[1]]);return false});label()},100);
 function label(){const g=$('goal');if(!m||!mission?.rank)return;g.hidden=false;g.textContent='🏆 '+(m.done?'✅ ':'Desafio: ')+m.des[0]+' (+'+m.des[1]+' PR) · onda '+m.waves}
 const chip=document.createElement('div');chip.id='chip';document.querySelector('#hud .hud-body').prepend(chip);
-function paintChip(){const nome=window.playerName||'';chip.innerHTML=img(tier(),86);if(nome&&nome!=='Visitante'){const s=document.createElement('span');s.className='chip-nick';s.textContent=nome;chip.append(s)}}
+function paintChip(){const i=tier(),nome=window.playerName||'';chip.innerHTML=img(i,108);const meta=document.createElement('div');meta.className='chip-meta';const rk=document.createElement('span');rk.className='chip-rank';rk.textContent=NOMES[i];meta.append(rk);if(nome&&nome!=='Visitante'){const s=document.createElement('span');s.className='chip-nick';s.textContent=nome;meta.append(s)}chip.append(meta)}
 const oDraw=draw;draw=()=>{oDraw();if(mission?.rank&&(gNow()/200|0)%2){x.fillStyle='#ff4d4daa';for(const p of pending)x.fillRect(p[0]*S+2,p[1]*S+2,16,16)}};
 function promote(i){const p=$('promo');p.className=i===9?'lenda':'';p.hidden=false;p.innerHTML=`<div><h2>${i===9?'👑 VOCÊ É UMA LENDA! 👑':'PROMOÇÃO!'}</h2>${img(i,250)}<p>Parabéns! Agora você é <b>${NOMES[i]}</b>.</p><button>Continuar</button></div>`;
 p.querySelector('button').onclick=()=>{p.hidden=true;$('again').focus()};window.coinSound?.()}
