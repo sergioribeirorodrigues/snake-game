@@ -9,7 +9,7 @@ Jogo estilo **Snake** em arquivo HTML único (`index.html`), com visual neon, an
   - **Missões:** 8 fases progressivas com objetivos variados (maçãs, pontos, tempo e maçãs douradas) e obstáculos.
   - **Ranqueada Solo:** 10 patentes (de *Ovo de Serpente* até *Lenda das Cobras*), desafios por partida e ondas progressivas de pedras.
 - **Maçãs especiais:** Dourada (+5 pts), Elétrica (velocidade), Lenta (câmera lenta), Multiplicadora (2x), Protetora (escudo contra 1 pedra/parede) e Diamante (+15 pts).
-- **Moedas e loja de skins:** 15 skins desbloqueáveis com moedas coletadas durante as partidas.
+- **Moedas e loja de skins:** 15 skins desbloqueáveis com moedas que aparecem conforme você coleta maçãs durante as partidas.
 - **Perfil e conquistas:** apelido exibido sobre a cobra, avatar, estatísticas e 8 conquistas salvas localmente (`localStorage`).
 - **Áudio procedural:** trilha synthwave a 92 BPM e efeitos sonoros gerados em tempo real (com controles individuais de volume).
 

@@ -344,21 +344,22 @@ if(k.id==='multi')shape(Array.from({length:10},(_,i)=>{const r=i%2?2.8:6.5,g=i*M
 if(k.id==='escudo')shape([[0,-5],[6,-2],[4,5],[0,8],[-4,5],[-6,-2]]);
 if(k.id==='diamante'){x.fillStyle='#38bdf8';shape([[-3,-4],[3,-4],[7,0],[0,8],[-7,0]])}
 x.restore()}
-// Moedas: peso (chance), valor e cores
+// Moedas: peso (chance), valor e cores — só aparecem ao comer maçãs (a cada 2 a 4 maçãs)
 const COINS=[{w:55,v:1,c:'#cd7f32',d:'#7a4518'},{w:30,v:3,c:'#d7dde5',d:'#6b7280'},{w:13,v:8,c:'#ffd21f',d:'#9a6b00'},{w:2,v:25,c:'#7df3ff',d:'#0e7490'}];
-let coin=null,nextCoin=0,runCoins=0,fxs=[],loja=null;
+let coin=null,coinApples=0,coinNeed=3,runCoins=0,fxs=[],loja=null;
 try{loja=JSON.parse(localStorage.getItem('minhoca-loja'))}catch(e){}
 if(!loja||typeof loja!=='object'){let atual=0;try{atual=+localStorage.getItem('minhoca-skin')||0}catch(e){}loja={moedas:0,tem:[...new Set([0,atual])]}}
 if(!Number.isFinite(loja.moedas)||loja.moedas<0)loja.moedas=0;
 if(!Array.isArray(loja.tem))loja.tem=[0];else loja.tem=[...new Set([0,...loja.tem])];
 const saveShop=()=>{try{localStorage.setItem('minhoca-loja',JSON.stringify(loja))}catch(e){}};saveShop();
-const wait=()=>gNow()+6000+Math.random()*8000;
-function resetCoins(){coin=null;runCoins=0;fxs=[];nextCoin=wait()}
+const nextCoinNeed=()=>2+(Math.random()*3|0);
+function resetCoins(){coin=null;runCoins=0;fxs=[];coinApples=0;coinNeed=nextCoinNeed()}
 const same=(a,b)=>a&&a[0]==b[0]&&a[1]==b[1];
+function spawnCoin(){const p=freeCell([food]);if(!p)return;let r=Math.random()*100;coin={p,k:COINS.find(k=>(r-=k.w)<0)||COINS[0],until:gNow()+8000};coinApples=0;coinNeed=nextCoinNeed()}
+function coinApple(){coinApples++;if(!coin&&coinApples>=coinNeed)spawnCoin()}
 function coinStep(h){const now=gNow();
-if(coin&&same(coin.p,h)){const v=coin.k.v;runCoins+=v;loja.moedas+=v;saveShop();fxs.push({p:coin.p,v,c:coin.k.c,t:now});coin=null;nextCoin=wait();window.coinSound?.()}
-else if(coin&&now>=coin.until){coin=null;nextCoin=wait()}
-if(!coin&&now>=nextCoin){const p=freeCell([food]);if(!p)return;let r=Math.random()*100;coin={p,k:COINS.find(k=>(r-=k.w)<0)||COINS[0],until:now+8000}}}
+if(coin&&same(coin.p,h)){const v=coin.k.v;runCoins+=v;loja.moedas+=v;saveShop();fxs.push({p:coin.p,v,c:coin.k.c,t:now});coin=null;window.coinSound?.()}
+else if(coin&&now>=coin.until){coin=null}}
 function drawCoins(){const now=gNow();
 if(coin&&(coin.until-now>2500||(now/150|0)%2)){const k=coin.k,bob=calm()?0:Math.sin(now/250)*2,flip=calm()?1:.35+.65*Math.abs(Math.cos(now/450));
 x.save();x.translate(coin.p[0]*S+S/2,coin.p[1]*S+S/2+bob);x.scale(flip,1);x.shadowColor=k.c;x.shadowBlur=14;circle(x,k.c,0,0,9);x.shadowBlur=0;
@@ -384,6 +385,7 @@ prev=worm;moved=gNow();worm=[h,...body];coinStep(h);
 if(eatG){collect();gold=null;run()}else if(gold&&--goldT<=0)gold=null;
 if(eat){pts+=mult?2:1;n++;since++;apple();if(!food){draw();return end('Você venceu!')}
 if(!gold&&since>=3&&(mission&&mission.t==='ouro'||Math.random()<.35))golden();run()}
+if(eat||eatG)coinApple();
 if(pts>best){best=pts;try{localStorage.setItem('minhoca',best)}catch(e){}}
 draw();hud()}
 function run(){clearInterval(timer);timer=setInterval(step,Math.max(80,170-n*4))}
